@@ -13,3 +13,8 @@ def books(request):
         'books': books,
     }
     return render(request, 'all_books.html', context)
+
+def book_details(request, book_id):
+    book = Book.objects.select_related('author', 'genre', 'publisher').get(id=book_id)
+    template = loader.get_template('book_details.html')
+    return render(request, 'book_details.html', {'book': book})
