@@ -1,3 +1,21 @@
 from django.db import models
 
 # Create your models here.
+class Book(models.Model):
+    title = models.CharField(max_length=255)
+    published_date = models.DateField()
+    isbn = models.CharField(max_length=13, unique=True)
+    author = models.ForeignKey('Author', on_delete=models.CASCADE)
+    genre = models.ForeignKey('Genre', on_delete=models.CASCADE)
+    publisher = models.ForeignKey('Publisher', on_delete=models.CASCADE)
+    page_count = models.IntegerField()
+    description = models.TextField()
+
+class Author(models.Model):
+    author_name = models.CharField(max_length=255)
+
+class Genre(models.Model):
+    genre_name = models.CharField(max_length=255)
+
+class Publisher(models.Model):
+    publisher_name = models.CharField(max_length=255)
