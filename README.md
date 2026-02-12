@@ -1,8 +1,10 @@
 # books-by-aaron
 
+Welcome to books-by-aaron! This is my personal Django project showing various books I've read in the past.
+
+## Setup
+*in progress*
+
 ## TODOs
-- [] Add Bootstrap
-- [] Sort by author or title
-    - [] Opt: add sort option on page
 - [] Link each book to Goodreads for more info
 - [] Add setup instructions for populating test data
