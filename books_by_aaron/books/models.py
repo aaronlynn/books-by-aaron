@@ -10,6 +10,7 @@ class Book(models.Model):
     publisher = models.ForeignKey('Publisher', on_delete=models.CASCADE, null=True, blank=True)
     page_count = models.IntegerField()
     description = models.TextField()
+    cover_image = models.CharField(max_length=255, null=True, blank=True)
 
     def __str__(self):
         return self.title
