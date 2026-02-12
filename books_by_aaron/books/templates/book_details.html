@@ -1,34 +1,40 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ book.title }}{% endblock %}
+{% block title %}{{ book.title }} - Books by Aaron{% endblock %}
 
 {% block content %}
-    <h1>{{ book.title }}</h1>
-    <p>Author: {{ book.author.author_name }}</p>
-    <p>Genre: {{ book.genre.genre_name }}</p>
+    <div class="row">
+        <div class="col-md-4">
+            {% if book.cover_image %}
+                <img src="{% static 'book_covers/' %}{{ book.cover_image }}" alt="Cover image for {{ book.title }}" class="img-fluid me-3">
+            {% else %}
+                <p>No cover image available.</p>
+            {% endif %}
+        </div>
 
-    {% if book.publisher %}
-        <p>Publisher: {{ book.publisher.publisher_name }}</p>
-    {% else %}
-        <p>Publisher: N/A</p>
-    {% endif %}
+        <div class="col-md-8">
+            <h1>{{ book.title }}</h1>
+            <p>Author: {{ book.author.author_name }}</p>
+            <p>Genre: {{ book.genre.genre_name }}</p>
 
-    {% if book.isbn %}
-        <p>ISBN: {{ book.isbn }}</p>
-    {% else %}
-        <p>ISBN: N/A</p>
-    {% endif %}
-    
-    <p>Publication Date: {{ book.published_date }}</p>
-    <p>Description: {{ book.description }}</p>
-    <p>Page count: {{ book.page_count }}</p>
+            {% if book.publisher %}
+                <p>Publisher: {{ book.publisher.publisher_name }}</p>
+            {% else %}
+                <p>Publisher: N/A</p>
+            {% endif %}
 
-    {% if book.cover_image %}
-        <img src="{% static 'book_covers/' %}{{ book.cover_image }}" alt="Cover image for {{ book.title }}" class="img-fluid">
-    {% else %}
-        <p>No cover image available.</p>
-    {% endif %}
+            {% if book.isbn %}
+                <p>ISBN: {{ book.isbn }}</p>
+            {% else %}
+                <p>ISBN: N/A</p>
+            {% endif %}
 
-    <a href="{% url 'books' %}" class="btn btn-secondary">Back</a>
+            <p>Publication Date: {{ book.published_date }}</p>
+            <p>Description: {{ book.description }}</p>
+            <p>Page count: {{ book.page_count }}</p>
+
+            <a href="{% url 'books' %}" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
 {% endblock %}
