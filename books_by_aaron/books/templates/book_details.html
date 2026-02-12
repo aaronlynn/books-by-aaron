@@ -12,5 +12,5 @@
     <p>Description: {{ book.description }}</p>
     <p>Page count: {{ book.page_count }}</p>
 
-    <p> Back to <a href="{% url 'books' %}">All Books</a></p>
+    <a href="{% url 'books' %}" class="btn btn-secondary">Back</a>
 {% endblock %}
